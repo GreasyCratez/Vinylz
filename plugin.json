@@ -1,0 +1,28 @@
+{
+  "name": "Vinylz",
+  "manufacturer": "GreasyCratez",
+  "version": "0.1.0",
+  "format": "vst2",
+  "kind": "effect",
+  "uid": "Vnlz",
+  "numInputs": 2,
+  "numOutputs": 2,
+  "category": "Effect",
+  "shortName": "Vinylz",
+  "knobs": [
+    { "parameter": 2, "label": "Mix" },
+    { "parameter": 3, "label": "RPM" },
+    { "parameter": 4, "label": "Depth" }
+  ],
+  "shiftKnobs": [
+    { "parameter": 5, "label": "Warp" },
+    { "parameter": 1, "label": "Lag" },
+    { "parameter": 0, "label": "Tone" }
+  ],
+  "file32": "VST/vinylz-arm32.so",
+  "file64": "VST/vinylz-arm64.so",
+  "description": "Bucket-brigade vibrato / chorus in the style of the Warped Vinyl HiFi pedal: TONE, LAG, MIX, RPM, DEPTH, WARP, the two wave-shape toggles, tap tempo with divisions and hold modes, ramping / bounce on any knob, all 16 dip switches, two preset slots, MPC tempo sync, and a BENT page of circuit bends. Knobs sit on the pedal's own MIDI CC values.",
+  "author": "GreasyCratez",
+  "url": "",
+  "license": "MIT"
+}

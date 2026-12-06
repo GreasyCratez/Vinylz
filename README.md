@@ -81,6 +81,13 @@ The record is in [tested.json](tested.json). The release files contain the same 
 Put this repo in `plugins/Vinylz` of [Akai's MPC Plugin SDK](https://github.com/inmusic-software/mpc-plugin-builder-sdk).
 Run `python tools/build_all.py` (Python with Pillow). The steps for a release are in [docs/RELEASING.md](docs/RELEASING.md).
 
+## Contact
+
+Found a bug? Open an issue here with the plugin version, your MPC model and MPC OS version.
+Anything else: [support@greasy.wtf](mailto:support@greasy.wtf). Announcements:
+[X @GreasyCratez](https://x.com/GreasyCratez) and [Instagram @greasy.wtf](https://instagram.com/greasy.wtf).
+All GreasyCratez plugins: [greasy.wtf/?Cratez](https://greasy.wtf/?Cratez).
+
 ## Licence
 
 MIT, see [LICENSE](LICENSE). All DSP is original. The skin uses Barlow Semi Condensed and Sedgwick Ave (SIL Open Font

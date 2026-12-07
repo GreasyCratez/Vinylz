@@ -288,7 +288,10 @@ public:
                 const float wr = channel(1, xr, lfoR);
                 w_ = (w_ + 1) & kRingMask;
                 engageG_ += (engageT_ - engageG_) * engageCoef_;
-                const float ml = xl + mix_ * (wl - xl), mr = xr + mix_ * (wr - xr);
+                // level-matched, 2026-12-06: a linear MIX of the dry with a modulated (decorrelated) copy loses about 3 dB at noon;
+                // mixNorm_ is 1 at both ends (bypass and full wet unchanged) and up to x1.41 in the middle
+                float ml = xl + mix_ * (wl - xl), mr = xr + mix_ * (wr - xr);
+                if (mixNorm_ > 1.0001f) { ml = ceilClip(ml * mixNorm_); mr = ceilClip(mr * mixNorm_); }
                 outL[i] = xl + engageG_ * (ml - xl);
                 outR[i] = xr + engageG_ * (mr - xr);
             }
@@ -360,6 +363,7 @@ private:
         engageT_ = s.engage ? 1.0f : 0.0f;
         engageCoef_ = 1.0f - std::exp(-1.0f / (0.010f * fs_));
         mix_ = n127(s.mix);
+        mixNorm_ = 1.0f / std::sqrt((1.0f - mix_) * (1.0f - mix_) + mix_ * mix_);
 
         // delay target (samples): LAG + DEPTH x (1 + LFO), the CLOCK bend stretches it, DRAG adds to it
         float cm = 1.0f;
@@ -508,7 +512,7 @@ private:
     double phase_ = 0.0, phInc_ = 0.0, spreadPh_ = 0.0;
     float rate_ = 1.0f, split_ = 0.5f;
     bool spreadOn_ = false, lockPending_ = false;
-    float gate_ = 1.0f, engageG_ = 1.0f, engageT_ = 1.0f, engageCoef_ = 0.002f, mix_ = 0.5f;
+    float mixNorm_ = 1.0f, gate_ = 1.0f, engageG_ = 1.0f, engageT_ = 1.0f, engageCoef_ = 0.002f, mix_ = 0.5f;
     float directSm_ = 0.0f;
     float baseS_ = 0.0f, ampS_ = 0.0f, dragS_ = 0.0f, dCoef_ = 0.01f;
     float fcBbd_ = -1.0f, toneLast_ = -1.0f;

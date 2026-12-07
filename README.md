@@ -73,6 +73,7 @@ order (the top Q-Link knob first).
 | Version | Device | MPC OS | Date |
 |---|---|---|---|
 | 0.1.0 | MPC Key 61 | 3.10.1.12 | 2026-12-05 |
+| 0.1.1 | MPC Key 61 | 3.10.1.12 | 2026-12-06 |
 
 The record is in [tested.json](tested.json). The release files contain the same bytes as the tested 0.1.0 build.
 

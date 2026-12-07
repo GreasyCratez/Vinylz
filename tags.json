@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "id": "vinylz",
+  "kind": "effect",
+  "style": "modulation",
+  "family": "Mod",
+  "tags": ["vibrato", "chorus", "lo-fi", "pedal-style"],
+  "clap": ["audio-effect", "chorus", "stereo"],
+  "vst3": "Fx|Modulation"
+}

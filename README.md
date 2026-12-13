@@ -98,6 +98,7 @@ License, [tools/fonts/](tools/fonts/)). Engineering notes: [docs/DESIGN.md](docs
 
 ## Changes
 
+* **0.1.2** (2026-12-12): picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged.
 * **0.1.1** (2026-12-06): Level-matched: switching it on no longer jumps in volume against the dry signal (mix law: a linear MIX with a modulated copy lost about 3 dB at noon, now normalised, x1 at both ends and x1.41 in the middle, soft-limited; saved projects with a mid MIX get louder; Bent: Runaway Groove self-oscillates, exempt).
 * **0.1.0** First version: pedal face, hidden options, 16 dip switches, preset slots, tap and hold, ramping,
   expression, MPC tempo sync, BENT page, 15 programs.

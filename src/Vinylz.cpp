@@ -8,7 +8,7 @@
 // whose ASSIGN dips are on, expression (including direct "whammy" control of the pitch), tap tempo with its
 // divisions, the TAP/HOLD footswitch's hold modes, MPC tempo sync, and the two preset slots of the preset toggle.
 //
-// Threads: built the MoodRing 0.1.3 way. Vinylz never calls the host, never writes its own parameters and starts no
+// Threads: built the MoodRing 0.1.3 way. Vinylz never calls the host (the one exception: after a preset pick, see gc_preset_report.h), never writes its own parameters and starts no
 // threads:
 //   * LEDs are drawn by the skin straight from the footswitch parameters.
 //   * TAP and SAVE L/R act on any change of their parameter (each touch flips it), so nothing has to reset them.
@@ -21,6 +21,7 @@
 // knob values are the pedal's CC values; docs/CC-MAP.md shows how to drive the real pedal from an MPC MIDI track.
 
 #include "mpc_plugin.h"
+#include "gc_preset_report.h"   // the MPC's knobs follow a preset pick
 #include "vinyl_engine.h"
 #include "vinyl_params.h"
 
@@ -334,7 +335,7 @@ private:
         i.name = "Vinylz";
         i.vendor = "GreasyCratez";
         i.uniqueId = MPC_FOURCC('V', 'n', 'l', 'z');   // == "uid" in plugin.json
-        i.version = 1000;
+        i.version = 1020;
         i.isInstrument = false;
         i.numInputs = 2;
         i.numOutputs = 2;
@@ -511,4 +512,4 @@ private:
     std::atomic<int> stage_{ kStageIdle };
 };
 
-MPC_PLUGIN_ENTRY(Vinylz)
+GC_PLUGIN_ENTRY(Vinylz)

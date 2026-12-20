@@ -74,6 +74,10 @@ order (the top Q-Link knob first).
 |---|---|---|---|
 | 0.1.0 | MPC Key 61 | 3.10.1.12 | 2026-12-05 |
 | 0.1.1 | MPC Key 61 | 3.10.1.12 | 2026-12-06 |
+| 0.1.2 | MPC Key 61 | 3.10.1.12 | 2026-12-12 |
+| 0.1.3 | MPC Key 61 | 3.11.0.12 | 2026-12-20 |
+
+0.1.3 is the Greasy.wtf mark on the BENT page only (nothing else changed since 0.1.2, which ran on the Key 61 on 2026-12-12).
 
 The record is in [tested.json](tested.json). The release files contain the same bytes as the tested 0.1.0 build.
 
@@ -98,6 +102,7 @@ License, [tools/fonts/](tools/fonts/)). Engineering notes: [docs/DESIGN.md](docs
 
 ## Changes
 
+* **0.1.3** (2026-12-20): BENT page: the Greasy.wtf mark replaces the old crate logo. Sound, parameters, Q-Links unchanged.
 * **0.1.2** (2026-12-12): picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged.
 * **0.1.1** (2026-12-06): Level-matched: switching it on no longer jumps in volume against the dry signal (mix law: a linear MIX with a modulated copy lost about 3 dB at noon, now normalised, x1 at both ends and x1.41 in the middle, soft-limited; saved projects with a mid MIX get louder; Bent: Runaway Groove self-oscillates, exempt).
 * **0.1.0** First version: pedal face, hidden options, 16 dip switches, preset slots, tap and hold, ramping,

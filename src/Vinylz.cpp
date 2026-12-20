@@ -335,7 +335,7 @@ private:
         i.name = "Vinylz";
         i.vendor = "GreasyCratez";
         i.uniqueId = MPC_FOURCC('V', 'n', 'l', 'z');   // == "uid" in plugin.json
-        i.version = 1020;
+        i.version = 1030;
         i.isInstrument = false;
         i.numInputs = 2;
         i.numOutputs = 2;

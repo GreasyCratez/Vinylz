@@ -74,7 +74,7 @@ core.
 
 ## Skin
 
-* Olive-black body, gold print, knurled brass knobs, an Art Deco VINYLZ word drawn from polygons, two records around
+* Olive-black enamel, gold foil print, turned brass knobs, an Art Deco VINYLZ word drawn from polygons, two records around
   the footswitches, a red LO-FI badge. The hidden panel is a darker inset.
 * Q-Link banks, one Q-Link frame each:
   * PEDAL: three columns of four (knob, knob, toggle, footswitch or preset), `"Bank Direction": "Column"`.
@@ -87,3 +87,22 @@ core.
 ## CPU
 
 About 0.4 % of one desktop core per stereo instance (host simulator timing). Not measured on an MPC.
+
+## Black and silver face (0.3.0, 2026-12-22)
+
+The owner sent a photo of the original pedal and asked for a 3D copy at the family's scale. Followed: near-black box, turned
+aluminium knobs with black lines, gold line print, a thin box round DEPTH, WARP and both shape toggles (our label: Wave Shape),
+lamp / name / footswitch in one line, a scroll line joining the footswitches, lower-case tagline, OUT / IN on the sides.
+Ours: the VINYLZ letters (`tools/nouveau.py`, our own strokes, no font), gold record grooves round the footswitches, value
+windows, wider box. The olive paint, brass knobs, sunburst, coloured labels, 33 / 45 and the red sticker are gone (LO-FI is a
+small gold ring on the hidden panel); the TAP lamp is red instead of amber. The two shape legends are 50 px wide at a 55 px pitch
+to leave room for the box. Kit change in this copy only: knob style keys `aniso`, `aniso_rot`, `cut` (brushed fan of light).
+DIPS and MIDI are the same flat pages in the new black, silver and gold; BENT keeps its olive board.
+
+## 3D face (0.2.0, 2026-12-22)
+
+Skin only; `skins/Q-Links.json` is byte-identical to 0.1.3's. PEDAL and HIDDEN are one baked page: `tools/face3d.py` holds the
+artwork and the flat positions, `tools/stomp3d/` is the family kit (its README has the loop), `tools/chassis/` the checked-in
+results. Re-bake with `python tools/stomp3d/bake.py` (Blender 5.1); `build_all.py` never needs Blender.
+The word, frame, speed lines and tags are gold twice over, as ink (always readable) and as foil (they glint); small words are ink only.
+The wave legends are drawn by `face3d.wave_legend`. The Greasy.wtf mark stands on the hidden panel, where it has room to be read.
